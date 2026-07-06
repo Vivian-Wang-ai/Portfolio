@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #030816;
+  --bg-secondary: #0a1630;
+  --bg-panel: rgba(12, 32, 66, 0.72);
+  --accent-cyan: #00f2ff;
+  --accent-blue: #2b7bff;
+  --accent-orange: #ff9f2e;
+  --accent-green: #00e396;
+  --accent-red: #ff4560;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --border-color: rgba(0, 242, 255, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0a1f45 0%, #030816 70%);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.dashboard-root {
+  background: radial-gradient(ellipse at center, #0a1f45 0%, #030816 70%);
+}
+
+/* 玻璃面板 */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 0 20px rgba(0, 242, 255, 0.08),
+    inset 0 0 30px rgba(0, 121, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+/* 面板顶部发光条 */
+.panel-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* 科技标题装饰 */
+.tech-title {
+  position: relative;
+  display: inline-block;
+  padding-left: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tech-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue));
+  border-radius: 2px;
+  box-shadow: 0 0 6px var(--accent-cyan);
+}
+
+/* 数字滚动动画 */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-count {
+  animation: countUp 0.6s ease-out forwards;
+}
+
+/* 表格滚动 */
+@keyframes scrollTable {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.scroll-table {
+  animation: scrollTable 20s linear infinite;
+}
+
+.scroll-table:hover {
+  animation-play-state: paused;
+}
+
+/* 呼吸光效 */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 242, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* 悬浮点位 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-marker {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* 页面切换淡入 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 255, 0.3);
+  border-radius: 2px;
+}
+
+/* 数字字体 */
+.font-digits {
+  font-family: 'DIN Alternate', 'Rajdhani', 'Roboto Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* header 装饰线 */
+.header-line {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 242, 255, 0.4) 20%, rgba(0, 242, 255, 0.8) 50%, rgba(0, 242, 255, 0.4) 80%, transparent 100%);
+}
